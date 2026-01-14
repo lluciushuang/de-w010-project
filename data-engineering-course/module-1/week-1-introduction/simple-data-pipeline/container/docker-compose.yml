@@ -1,0 +1,88 @@
+# ============================================================
+# File: docker-compose.yml
+# ============================================================
+# Docker Compose configuration for the data pipeline
+# Runs the pipeline in containers with PostgreSQL database
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: ecommerce_db
+    environment:
+      POSTGRES_DB: ecommerce
+      POSTGRES_USER: dataeng
+      POSTGRES_PASSWORD: dataeng123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dataeng -d ecommerce"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - pipeline_network
+
+  # Data Pipeline Application
+  pipeline:
+    build:
+      context: ..
+      dockerfile: container/Dockerfile
+    container_name: data_pipeline
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Database configuration
+      DB_TYPE: postgresql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: dataeng
+      DB_PASSWORD: dataeng123
+      DB_NAME: ecommerce
+      
+      # Pipeline configuration
+      NUM_ORDERS: 500
+      NUM_CUSTOMERS: 50
+      ORDER_DATE_RANGE_DAYS: 90
+    volumes:
+      # Mount code for development
+      - ../app:/app
+      # Persist data files
+      - ../app/data:/app/data
+
+    networks:
+      - pipeline_network
+    command: python run_pipeline.py
+
+  # pgAdmin - Database Management UI (Optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@dataeng.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - pipeline_network
+    depends_on:
+      - postgres
+    profiles:
+      - tools  # Only starts when explicitly requested
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+  pipeline_data:
+
+networks:
+  pipeline_network:
+    driver: bridge
+
