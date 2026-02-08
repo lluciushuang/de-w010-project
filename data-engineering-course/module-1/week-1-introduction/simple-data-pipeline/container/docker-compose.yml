@@ -77,10 +77,35 @@ services:
     profiles:
       - tools  # Only starts when explicitly requested
 
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      # Metabase internal app DB (to store questions/dashboards/users)
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: metabase
+      MB_DB_PORT: 5432
+      MB_DB_USER: dataeng
+      MB_DB_PASS: dataeng123
+      MB_DB_HOST: postgres
+    volumes:
+      - metabase_data:/metabase-data
+    networks:
+      - pipeline_network
+    profiles:
+      - tools  # Only starts when explicitly requested
+
+
 volumes:
   postgres_data:
   pgadmin_data:
   pipeline_data:
+  metabase_data:
 
 networks:
   pipeline_network:

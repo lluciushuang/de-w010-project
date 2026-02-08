@@ -31,5 +31,3 @@ ENV PYTHONUNBUFFERED=1
 
 # Default command (can be overridden)
 CMD ["python", "run_pipeline.py"]
-# CMD ["tail", "-f", "/dev/null"]
-# CMD ["python"]

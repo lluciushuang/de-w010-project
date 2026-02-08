@@ -4,12 +4,16 @@
 -- Create schema
 CREATE SCHEMA IF NOT EXISTS public;
 
+
 -- Grant permissions
 GRANT ALL PRIVILEGES ON SCHEMA public TO dataeng;
 GRANT ALL PRIVILEGES ON SCHEMA public TO dataeng;
 
 -- Create extension for UUID support (if needed)
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- Create db metabase
+CREATE DATABASE metabase;
 
 -- Log initialization
 DO $$

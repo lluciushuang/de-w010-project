@@ -15,6 +15,10 @@ def create_engine_connection():
     print("✓ Connected to database")
     return engine
 
+def ensure_schema(engine, schema_name="analytics"):
+    """Create schema if it doesn't exist (PostgreSQL only)."""
+    with engine.begin() as conn:
+        conn.execute(text(f"CREATE SCHEMA IF NOT EXISTS {schema_name}"))
 
 def transform_daily_sales(engine):
     """Create daily sales aggregation"""
@@ -125,36 +129,48 @@ def transform_customer_summary(engine):
     
     return df
 
+def save_to_postgresql(df, engine, table_name, schema_name="analytics"):
+    """
+    Save DataFrame to PostgreSQL in a dedicated schema (e.g., analytics.table_name)
+    """
+    print(f"  Saving to PostgreSQL table: {schema_name}.{table_name}")
 
-def save_to_parquet(df, filename):
-    """Save DataFrame to Parquet file"""
-    filepath = PROCESSED_DATA_DIR / f"{filename}.parquet"
-    df.to_parquet(filepath, compression=PARQUET_COMPRESSION, index=False)
-    print(f"  Saved to {filepath}")
+    df.to_sql(
+        name=table_name,
+        con=engine,
+        schema=schema_name,     # <-- key change
+        if_exists="replace",
+        index=False,
+        method="multi"
+    )
+
+    print(f"  ✓ Saved {len(df)} rows to {schema_name}.{table_name}")
 
 
 def main():
-    """Main function to run data transformation"""
-    print("="*70)
+    print("=" * 70)
     print("STAGE 3: DATA TRANSFORMATION")
-    print("="*70)
-    
+    print("=" * 70)
+
     engine = create_engine_connection()
-    
+
     try:
+        # Ensure schema exists
+        ensure_schema(engine, "analytics")
+
         daily_sales_df = transform_daily_sales(engine)
         product_perf_df = transform_product_performance(engine)
         customer_summary_df = transform_customer_summary(engine)
-        
-        print("\nSaving transformed data to Parquet files...")
-        save_to_parquet(daily_sales_df, 'daily_sales')
-        save_to_parquet(product_perf_df, 'product_performance')
-        save_to_parquet(customer_summary_df, 'customer_summary')
-        
-        print("\n" + "="*70)
+
+        print("\nSaving transformed data to PostgreSQL analytics schema...")
+        save_to_postgresql(daily_sales_df, engine, "daily_sales", schema_name="analytics")
+        save_to_postgresql(product_perf_df, engine, "product_performance", schema_name="analytics")
+        save_to_postgresql(customer_summary_df, engine, "customer_summary", schema_name="analytics")
+
+        print("\n" + "=" * 70)
         print("✓ DATA TRANSFORMATION COMPLETE")
-        print("="*70)
-        
+        print("=" * 70)
+
     finally:
         engine.dispose()
         print("\n✓ Database connection closed")
