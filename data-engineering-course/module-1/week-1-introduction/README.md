@@ -191,7 +191,7 @@ Add server connection:
   Password: dataeng123
 ```
 
-![](../week-1-introduction/assets/pgadmin-create-servers.mp4)
+see video to create server [here](../week-1-introduction/assets/pgadmin-create-servers.mp4)
 
 ---
 
