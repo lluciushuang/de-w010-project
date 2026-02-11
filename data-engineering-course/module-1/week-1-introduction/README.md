@@ -51,6 +51,13 @@ Refer to the [Docker tutorial](./tutorial-docker.md) if you have not learned Doc
 
 ### Step 3: Run PostgreSQL and the Application Using Docker Compose
 
+Move to directory `simple-data-pipeline`
+
+```bash
+cd ../simple-data-pipeline
+
+```
+
 Refer to the official Docker Compose documentation:
 [https://docs.docker.com/reference/cli/docker/compose/](https://docs.docker.com/reference/cli/docker/compose/)
 

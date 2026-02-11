@@ -73,7 +73,7 @@ Then follow instructions [here](https://docs.github.com/en/authentication/connec
 
 ```bash
 git clone git@github.com:oktavianidewi/uc_de_material.git
-cd data-engineering-course/module-1/week-1-introduction
+cd uc_de_material/data-engineering-course/module-1/week-1-introduction
 
 ```
 
@@ -91,7 +91,7 @@ On your branch `week-1/your-name`, move to directory `module-1/week-1/sandbox`.
 Create a new file called `hello.txt` with your name in it.
 
 ```bash
-cd module-1/week-1/sandbox
+cd sandbox
 ```
 
 ### C. Check what changed
