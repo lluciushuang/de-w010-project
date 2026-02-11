@@ -90,16 +90,15 @@ Shell into container:
 docker exec -it <container_name_or_id> bash
 ```
 
-### Use case 1: Host a simple Python web using Dockerfile
+### Use case: Host a simple Python web using Docker
 
 We’ll use **Python + Flask** because it’s lightweight and very common.
 
 ---
 
-#### 1) Create a folder
+#### 1) Move to the designated folder
 
 ```bash
-mkdir python-docker-demo
 cd python-docker-demo
 ```
 
@@ -172,7 +171,7 @@ Mental model:
 
 ---
 
-### 5) Build image
+#### 5) Build image
 
 ```bash
 docker build -t python-web:1.0 .
@@ -180,7 +179,7 @@ docker build -t python-web:1.0 .
 
 ---
 
-### 6) Run container
+#### 6) Run container
 
 ```bash
 docker run --rm -p 8080:5000 python-web:1.0
@@ -194,7 +193,7 @@ Explanation:
 
 ---
 
-### 7) Open in browser
+#### 7) Open in browser
 
 👉 [http://localhost:8080](http://localhost:8080)
 
@@ -210,4 +209,100 @@ Stop the container:
 * `Ctrl + C`
 
 
-#### 8) Run with docker-compose
+#### 8) Run with `docker-compose.yaml` file
+
+Create a file called **`docker-compose.yml`** in the same folder as your Dockerfile.
+
+```yaml
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: flask_app
+    ports:
+      - "8080:5000"
+    restart: unless-stopped
+```
+
+
+```yaml
+services:
+```
+
+* All containers live under `services`
+
+```yaml
+  app:
+```
+
+* Service name (you can name it anything)
+
+```yaml
+    build: .
+```
+
+* Build image using the **Dockerfile in current folder**
+
+```yaml
+    container_name: flask_app
+```
+
+* Optional, but makes `docker ps` nicer to read
+
+```yaml
+    ports:
+      - "8080:5000"
+```
+
+* `host:container`
+* Open `localhost:8080` → forwarded to container port `5000`
+
+```yaml
+    restart: unless-stopped
+```
+
+* Container auto-restarts unless you manually stop it
+
+#### 9) Run the app with docker-compose
+From the project folder, run:
+
+```bash
+docker compose up
+
+docker compose up --build
+
+# If you don’t want logs in your terminal, use `-d`:
+docker compose up --build -d
+
+```
+
+
+
+##### What happens:
+
+1. Docker builds image from your Dockerfile
+2. Installs Python dependencies
+3. Runs `python app.py`
+4. Flask is available at: [http://localhost:8080](http://localhost:8080)
+
+
+Check status:
+
+```bash
+docker compose ps
+```
+
+View logs:
+
+```bash
+docker compose logs -f
+```
+
+#### 10) Stop everything
+
+```bash
+docker compose down
+```
+
+---

@@ -54,6 +54,23 @@ git config --global --list
 
 ### A. Clone a repo
 
+**Setup ssh keys**
+
+On your terminal, run this command to setup a ssh-key. Ssh is a secure + convenient + professional way to access GitHub or servers.
+
+```bash
+
+ssh-keygen -t rsa -b 4096 -C "invited-github-email"
+# keep enter for each of the questions
+
+# copy manually the ssh-key value inside id_rsa.pub file, open with this command
+cat /Users/apple/.ssh/id_rsa.pub
+```
+
+Then follow instructions [here](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) 
+
+**Clone a repo**
+
 ```bash
 git clone git@github.com:oktavianidewi/uc_de_material.git
 cd data-engineering-course/module-1/week-1-introduction
@@ -68,6 +85,13 @@ git switch -c week-1/your-name
 # equivalent to
 
 git checkout -b week-1/your-name
+```
+
+On your branch `week-1/your-name`, move to directory `module-1/week-1/sandbox`. 
+Create a new file called `hello.txt` with your name in it.
+
+```bash
+cd module-1/week-1/sandbox
 ```
 
 ### C. Check what changed
@@ -109,4 +133,5 @@ Older:
 
 ```bash
 git checkout main
+git checkout week-1/your-name
 ```
