@@ -88,7 +88,11 @@ git checkout -b week-1/your-name
 ```
 
 On your branch `week-1/your-name`, move to directory `module-1/week-1/sandbox`. 
+
 Create a new file called `hello.txt` with your name in it.
+
+Create the file: `echo "Hello, my name is [Your Name]" > hello.txt`
+
 
 ```bash
 cd sandbox

@@ -69,21 +69,11 @@ docker compose -f container/docker-compose.yml up
 
 **Result**:
 
-![](../assets/dd-container-alive-2.png)
+![](../week-1-introduction/assets/dd-container-alive-2.png)
 
 View running containers in Docker Desktop:
 
-![](../assets/dd-container-alive.png)
-
----
-
-#### Stop the Services
-
-To stop and remove all running containers:
-
-```bash
-docker compose -f container/docker-compose.yml down
-```
+![](../week-1-introduction/assets/dd-container-alive.png)
 
 ---
 
@@ -130,7 +120,7 @@ docker compose -f container/docker-compose.yml run pipeline python 01_generate_d
 
 **Output**:
 
-![](../assets/01_generate_data.png)
+![](../week-1-introduction/assets/01_generate_data.png)
 
 **Customization**
 Edit `config.py` to change:
@@ -175,7 +165,7 @@ docker compose -f container/docker-compose.yml run pipeline python 02_store_data
 
 **Output**:
 
-![](../assets/02_store_data.png)
+![](../week-1-introduction/assets/02_store_data.png)
 
 ---
 
@@ -185,7 +175,7 @@ docker compose -f container/docker-compose.yml run pipeline python 02_store_data
 docker compose -f container/docker-compose.yml --profile tools up -d pgadmin
 ```
 
-![](../assets/02_store_data_view_pgadmin.png)
+![](../week-1-introduction/assets/02_store_data_view_pgadmin.png)
 
 ```
 Open browser: http://localhost:5050
@@ -201,7 +191,7 @@ Add server connection:
   Password: dataeng123
 ```
 
-![](../assets/pgadmin-create-servers.mp4)
+![](../week-1-introduction/assets/pgadmin-create-servers.mp4)
 
 ---
 
@@ -211,7 +201,7 @@ Add server connection:
 psql -h localhost -p 5432 -U dataeng -d ecommerce
 ```
 
-![](../assets/pg-psql-connect.png)
+![](../week-1-introduction/assets/pg-psql-connect.png)
 
 ---
 
@@ -242,7 +232,7 @@ docker compose -f container/docker-compose.yml run pipeline python 03_transform_
 
 **Output**:
 
-![](../assets/03_transform_data.png)
+![](../week-1-introduction/assets/03_transform_data.png)
 
 **Analytics tables created**:
 
@@ -269,7 +259,7 @@ LIMIT 5;
 
 This stage uses **Metabase** to visualize analytics data directly from PostgreSQL.
 
-![](../assets/pg-skipped-init.png)
+![](../week-1-introduction/assets/pg-skipped-init.png)
 
 If PostgreSQL skipped database initialization, create the Metabase database manually:
 
