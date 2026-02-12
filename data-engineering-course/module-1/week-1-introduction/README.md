@@ -79,7 +79,7 @@ View running containers in Docker Desktop:
 
 #### 📝 Assignment #1
 
-1. Check the container status:
+1. From a new terminal, check the container status:
 
   ```bash
   docker compose -f container/docker-compose.yml ps
@@ -282,11 +282,7 @@ Access Metabase:
 
 #### 📝 Assignment #5
 
-1. Create a Metabase dashboard with at least 4 charts:
-  * Line chart: daily revenue
-  * Bar chart: revenue by category
-  * Table: top products
-  * Pie or bar chart: customer segments
+1. Screenshot of a running Metabase in your browser, no need to create any chart yet. We'll learn together in the class!
 
 ---
 
